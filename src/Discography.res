@@ -5,6 +5,10 @@ external heathenUpheavalThumb: string = "default"
 external rehearsalTape19Thumb: string = "default"
 @module("./assets/covers/oz-in-transcendence-thumb.webp")
 external ozThumb: string = "default"
+@module("./assets/covers/rehearsal-tape-96-thumb.webp")
+external rehearsalTape96Thumb: string = "default"
+@module("./assets/covers/in-hoc-signo-vinces-thumb.webp")
+external inHocSignoVincesThumb: string = "default"
 
 type release = {
   title: string,
@@ -67,7 +71,7 @@ let releases = [
     releaseType: "Demo",
     year: 1996,
     description: "Early recordings showcasing primitive intensity",
-    cover: None,
+    cover: Some(rehearsalTape96Thumb),
     spotify: None,
     bandcamp: None,
   },
@@ -76,7 +80,7 @@ let releases = [
     releaseType: "Demo",
     year: 1995,
     description: "The beginning: first recorded material",
-    cover: None,
+    cover: Some(inHocSignoVincesThumb),
     spotify: None,
     bandcamp: None,
   },
