@@ -12,6 +12,12 @@
     "preview": "vite preview --config config/vite.config.js"
   },
   "dependencies": {
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/eb-garamond": "^5.3.1",
+    "@fontsource/grenze-gotisch": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/noto-sans-old-turkic": "^5.3.1",
+    "@oddbird/popover-polyfill": "^0.7.3",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },

@@ -18,21 +18,25 @@ config/
 src/
 ├── Main.res              # Entry point: hydrates the prerendered HTML (plain render on the dev server)
 ├── Server.res            # Build-time entry: renderToString(<App />) for scripts/prerender.js
-├── App.res               # Root component
-├── Hero.res              # Band logo, tagline, fog effect
-├── Biography.res         # Band history and lineup
-├── Discography.res       # Release cards with Spotify/Bandcamp links
-├── Shop.res              # SSH shop terminal card
+├── App.res               # Root component: Header, sections, Footer
+├── Header.res            # Wordmark, primary nav (popover menu on phones), theme toggle
+├── Hero.res              # Band photo, fog, logo, tagline, calls to action (always dark)
+├── Latest.res            # Latest release (Acolytes)
+├── Biography.res         # Band history, timeline and lineup
+├── Discography.res       # Release list with covers, Spotify/Bandcamp links
+├── Shop.res              # SSH shop and its terminal illustration
 ├── Media.res             # YouTube embed and social links
-├── Links.res             # External links section
-├── Footer.res            # Footer with social links
+├── Contact.res           # Booking email, label and Metal Archives
+├── Footer.res            # Logo, runes, year, Omarchy theme link
 ├── ThemeToggle.res       # Dark/light theme toggle (skull icon)
-├── index.css             # Design system: Tailwind import, @theme tokens, CSS variables, custom utilities
+├── Ui.res                # Shared pieces: section label/heading, runes, divider, button classes
+├── index.css             # Design system: Tailwind import, fonts, @theme tokens, CSS variables, nav menu
 └── assets/
-    ├── fog.css           # Atmospheric fog/mist animation
+    ├── fog.css           # Atmospheric fog animation over the hero
     ├── fog1.webp, fog2.webp
-    ├── pagan-logo.webp   # Hero logo (LCP image, preloaded from index.html)
-    ├── pagan-band-photo.webp
+    ├── covers/           # Release covers (Acolytes full size, list thumbnails)
+    ├── pagan-logo.webp   # Hero logo (preloaded from index.html)
+    ├── pagan-band-photo.webp  # Hero photo (LCP image, preloaded with high priority)
     └── PAGAN-old.logo.png  # Legacy logo master, not shipped
 scripts/
 ├── prerender.js          # Post-build: renders Server.res into dist/index.html
@@ -42,27 +46,34 @@ rescript.json             # ReScript compiler config
 
 ## Design System
 
+"Ash & ritual": void black, bone text, blood-rust accents, Göktürk rune ornaments. The matching
+Moda brand kit is "Pagan".
+
 ### Themes
 
-- **Dark (default)**: Black metal aesthetic with icy blue accents
-- **Light**: Inverted theme for accessibility
+- **Dark (default)**: void background, bone text, rust buttons, ember accent text
+- **Light**: parchment background, ink text, same rust
+- The header and hero stay dark in both themes (they sit on the band photo)
 - Theme is persisted in localStorage, applied via class on `<html>`
 
-### Color Tokens (HSL)
+### Color Tokens (HSL, in index.css)
 
-- `--background`: Page background
-- `--foreground`: Text color
-- `--primary`: Icy blue accent (200 90% 55%)
-- `--secondary`: Subtle backgrounds
-- `--muted`: Disabled/subtle elements
-- `--card`: Card backgrounds
-- `--border`: Border color
+- `--background` / `--foreground`: page and text (void / bone)
+- `--prose`: body copy
+- `--card`: banded sections and cards (soot)
+- `--primary` / `--primary-foreground`: rust buttons and markers
+- `--muted-foreground`: secondary text (ash)
+- `--accent`: small accent text (ember; kept at 4.5:1 or better)
+- `--border`: hairlines (carved stone)
+- Theme-independent `void`, `soot`, `bone`, `ash`, `rust`, `ember` for the always-dark parts
 
-### Custom Utilities
+### Fonts (self-hosted with Fontsource)
 
-- `.text-shadow-glow`: Glowing text effect
-- `.border-glow`: Glowing border effect
-- `.bg-gradient-dark`: Dark gradient background
+- `font-display`: Grenze Gotisch, headings
+- `font-title`: Cinzel, small spaced capitals (labels, nav, buttons)
+- `font-serif`: EB Garamond, body (default)
+- `font-mono`: JetBrains Mono, SSH command and terminal
+- `font-rune`: Noto Sans Old Turkic, the rune ornaments (decorative, `aria-hidden`)
 
 ## Commands
 
@@ -89,9 +100,10 @@ Or simply `npm run dev` for a one-shot build + dev server.
 - ReScript compiles to `.res.mjs` files in-source (gitignored)
 - SEO optimized with JSON-LD structured data (MusicGroup schema)
 - Mobile responsive design
-- Atmospheric fog CSS animation layer (transform-based; static under prefers-reduced-motion)
-- Images are WebP. Give every <img> intrinsic width/height; lazy-load anything below the fold
+- Atmospheric fog CSS animation over the hero (transform-based; static under prefers-reduced-motion)
+- Images are WebP. Give every <img> intrinsic width/height; lazy-load anything below the fold. The hero photo is the LCP image: preloaded and fetchpriority=high
+- The phone menu is a native popover (`popover`/`popoverTarget`); Main.res loads @oddbird/popover-polyfill only where the API is missing
 - Band facts live in three places: JSON-LD in index.html, public/llms.txt, and the .res components. Keep them in sync
 - public/images/og-image.png is the 1200x630 share card referenced by og:image, twitter:image and JSON-LD
 - No shadcn/ui or component library - plain HTML elements with Tailwind
-- Tailwind 4 notes: `dark:` is a class variant (`@custom-variant` in index.css); sections use `mx-auto w-full px-4` rather than `container`, whose v4 breakpoint max-widths would change the layout
+- Tailwind 4 notes: `dark:` is a class variant (`@custom-variant` in index.css); sections use `mx-auto w-full max-w-6xl px-6` rather than `container`, whose v4 breakpoint max-widths would change the layout

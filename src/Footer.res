@@ -1,29 +1,9 @@
+@module("./assets/pagan-logo.webp") external paganLogo: string = "default"
+
 // The prerendered HTML carries the build year (Vite define, identical in both
 // builds, so hydration matches); after mount the visitor's clock takes over.
 let buildYear: string = %raw(`__BUILD_YEAR__`)
 let currentYear: unit => string = %raw(`() => String(new Date().getFullYear())`)
-
-type footerLink = {
-  href: string,
-  label: string,
-  rel: string,
-}
-
-let socialLinks = [
-  {href: "https://www.facebook.com/pagan.tr/", label: "Facebook", rel: "noopener noreferrer"},
-  {href: "https://www.youtube.com/@pagan-tr/", label: "YouTube", rel: "noopener noreferrer"},
-  {
-    href: "https://www.metal-archives.com/bands/Pagan/4260",
-    label: "Metal Archives",
-    rel: "noopener noreferrer",
-  },
-  {href: "https://metalhead.club/@Pagan", label: "Mastodon", rel: "me noopener noreferrer"},
-  {
-    href: "https://github.com/c0ze/omarchy-pagan-theme",
-    label: "Omarchy Theme",
-    rel: "noopener noreferrer",
-  },
-]
 
 @react.component
 let make = () => {
@@ -33,45 +13,27 @@ let make = () => {
     None
   })
 
-  <footer className="py-12 bg-background border-t border-border">
-    <div className="mx-auto w-full px-4">
-      <div className="max-w-6xl mx-auto text-center space-y-6">
-        <div
-          className="flex flex-col md:flex-row items-center justify-center gap-6 text-sm text-muted-foreground">
-          {socialLinks
-          ->Array.mapWithIndex((link, index) =>
-            <React.Fragment key=link.label>
-              {if index > 0 {
-                <span className="hidden md:inline text-primary">
-                  {React.string(`\u2022`)}
-                </span>
-              } else {
-                React.null
-              }}
-              <a
-                href=link.href
-                target="_blank"
-                rel=link.rel
-                className="hover:text-primary transition-colors">
-                {React.string(link.label)}
-              </a>
-            </React.Fragment>
-          )
-          ->React.array}
-        </div>
-        <div className="text-sm text-muted-foreground">
-          <p className="mb-2">
-            <span className="text-primary font-bold">
-              {React.string("PAGAN")}
-            </span>
-            {React.string(" - Turkish Black Metal")}
-          </p>
-          <p> {React.string(`Istanbul, T\u00FCrkiye \u2022 Est. 1995`)} </p>
-        </div>
-        <div className="text-xs text-muted-foreground">
-          {React.string(`\u00A9 ` ++ year ++ " Pagan. All rights reserved.")}
-        </div>
-      </div>
-    </div>
+  <footer className="flex flex-col items-center gap-4 px-6 py-14 text-center">
+    <img
+      src=paganLogo
+      alt=""
+      width="1344"
+      height="768"
+      loading=#lazy
+      className="h-auto w-40 opacity-55 invert dark:invert-0 md:w-50"
+    />
+    <Ui.Runes className="text-sm tracking-[0.75em] text-primary md:text-base" />
+    <p
+      className="flex flex-col gap-1 font-title text-[10px] font-semibold uppercase tracking-[0.3em] text-muted-foreground md:block md:text-xs">
+      <span> {React.string(`© ` ++ year ++ ` Pagan · Istanbul`)} </span>
+      <span ariaHidden=true className="hidden md:inline"> {React.string(` · `)} </span>
+      <a
+        href="https://github.com/c0ze/omarchy-pagan-theme"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="hover:text-accent">
+        {React.string("Omarchy Theme" ++ Ui.externalArrow)}
+      </a>
+    </p>
   </footer>
 }

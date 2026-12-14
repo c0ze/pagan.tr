@@ -1,13 +1,38 @@
 @module("./assets/pagan-logo.webp") external paganLogo: string = "default"
+@module("./assets/pagan-band-photo.webp") external bandPhoto: string = "default"
 
+// JSX has no fetchPriority prop, so create the band photo (the LCP image)
+// directly, the way Media creates its iframe.
+type imgProps = {
+  src: string,
+  alt: string,
+  width: string,
+  height: string,
+  fetchPriority: string,
+  className: string,
+}
+
+@module("react")
+external createImg: (@as("img") _, imgProps) => React.element = "createElement"
+
+let acolytesSpotify = "https://open.spotify.com/album/02azDsT2v1xCQ0yjLob72H"
+
+// Always dark: the band photo and fog sit behind bone-colored type in both themes.
 @react.component
-let make = () => {
+let make = () =>
   <section
-    className="relative min-h-screen flex items-center justify-center bg-gradient-dark overflow-hidden">
-    <div className="absolute top-4 right-4 z-20">
-      <ThemeToggle />
-    </div>
-    <div className="fogwrapper absolute inset-0 z-0 pointer-events-none dark:block hidden">
+    id="top"
+    className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-void text-bone">
+    {createImg({
+      src: bandPhoto,
+      alt: "The four members of Pagan standing in a misty forest",
+      width: "1184",
+      height: "864",
+      fetchPriority: "high",
+      className: "absolute inset-x-0 bottom-0 top-20 -z-30 h-[calc(100%-5rem)] w-full object-cover object-[50%_15%] [mask-image:linear-gradient(to_bottom,transparent,black_6rem)] md:top-32 md:h-[calc(100%-8rem)] md:[mask-image:linear-gradient(to_bottom,transparent,black_10rem)]",
+    })}
+    <div ariaHidden=true className="absolute inset-0 -z-20 bg-ash/15" />
+    <div ariaHidden=true className="fogwrapper absolute inset-0 -z-20 pointer-events-none">
       <div id="foglayer_01" className="fog">
         <div className="image01" />
         <div className="image02" />
@@ -21,61 +46,49 @@ let make = () => {
         <div className="image02" />
       </div>
     </div>
-    <div className="mistwrapper absolute inset-0 z-0 pointer-events-none dark:hidden block">
-      <div id="mistlayer_01" className="mist">
-        <div className="image01" />
-        <div className="image02" />
-      </div>
-      <div id="mistlayer_02" className="mist">
-        <div className="image01" />
-        <div className="image02" />
-      </div>
-    </div>
     <div
-      className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNIDQwIDAgTCAwIDAgMCA0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDMpIiBzdHJva2Utd2lkdGg9IjEiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JpZCkiLz48L3N2Zz4=')] opacity-30 z-[1]"
+      ariaHidden=true
+      className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,hsl(30_10%_4%/0.35)_0%,hsl(30_10%_4%/0.25)_52%,hsl(30_10%_4%/0.85)_80%,var(--color-void)_100%)]"
     />
-    <div className="mx-auto w-full px-4 py-20 relative z-10">
-      <div className="max-w-4xl mx-auto text-center space-y-12">
-        <h1 className="flex justify-center">
-          <img
-            src=paganLogo
-            alt="Pagan"
-            width="1344"
-            height="768"
-            className="w-full max-w-2xl h-auto dark:invert-0 invert"
-          />
-        </h1>
-        <div className="space-y-4">
-          <p
-            className="text-xl md:text-2xl text-muted-foreground uppercase tracking-[0.3em] font-light">
-            {React.string("Turkish Black Metal")}
-          </p>
-          <div
-            className="flex items-center justify-center gap-4 text-sm text-muted-foreground">
-            <span> {React.string(`Istanbul, T\u00FCrkiye`)} </span>
-            <span className="text-primary"> {React.string(`\u2022`)} </span>
-            <span> {React.string("Since 1995")} </span>
-          </div>
+    <div
+      ariaHidden=true
+      className="absolute inset-x-0 bottom-0 -z-10 h-2/5 bg-[radial-gradient(ellipse_at_50%_100%,hsl(8_71%_32%/0.35),transparent_70%)]"
+    />
+    <div
+      className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-between gap-12 px-6 pt-24 pb-14 md:pt-28 md:pb-20">
+      <h1 className="w-full max-w-[41rem]">
+        <img
+          src=paganLogo
+          alt="Pagan"
+          width="1344"
+          height="768"
+          className="h-auto w-full drop-shadow-[0_0_30px_rgba(0,0,0,0.9)]"
+        />
+      </h1>
+      <div className="flex w-full flex-col items-center gap-6 text-center">
+        <Ui.Runes className="text-xl tracking-[0.7em] text-ember md:text-2xl" />
+        <p
+          className="flex flex-col gap-1 font-title text-sm font-semibold uppercase tracking-[0.35em] md:flex-row md:text-xl md:tracking-[0.5em]">
+          <span> {React.string("Turkish Black Metal")} </span>
+          <span>
+            <span ariaHidden=true className="hidden md:inline"> {React.string(` · `)} </span>
+            {React.string(`Istanbul · 1995`)}
+          </span>
+        </p>
+        <div className="mt-2 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-5">
+          <a
+            href=acolytesSpotify
+            target="_blank"
+            rel="noopener noreferrer"
+            className={Ui.buttonBase ++ " border border-transparent bg-rust text-bone hover:bg-[hsl(8_65%_40%)] sm:min-w-64"}>
+            {React.string("Listen to Acolytes")}
+          </a>
+          <a
+            href="#shop"
+            className="inline-flex min-h-13 items-center justify-center border border-bone bg-void/60 px-7 font-mono text-[15px] text-bone transition-colors duration-300 hover:border-ember hover:text-ember sm:min-w-64">
+            {React.string("$ ssh shop.pagan.tr")}
+          </a>
         </div>
-        <nav className="flex flex-wrap justify-center gap-6 pt-8">
-          {[
-            ("biography", "Biography"),
-            ("discography", "Discography"),
-            ("shop", "Shop"),
-            ("media", "Media"),
-            ("links", "Links"),
-          ]
-          ->Array.map(((id, label)) =>
-            <a
-              key=id
-              href={"#" ++ id}
-              className="text-foreground hover:text-primary transition-colors duration-300 uppercase tracking-wider text-sm font-medium">
-              {React.string(label)}
-            </a>
-          )
-          ->React.array}
-        </nav>
       </div>
     </div>
   </section>
-}

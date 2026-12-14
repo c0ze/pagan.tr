@@ -4,12 +4,13 @@
 
 ## Site
 
-- [Home](https://pagan.tr/): Band logo and hero
-- Biography: band history and current lineup
+- [Home](https://pagan.tr/): Band logo, band photo and hero
+- Latest release: the Acolytes EP with Spotify and Bandcamp links
+- Biography: band history, timeline and current lineup
 - Discography: releases with Spotify and Bandcamp links
 - Shop: a terminal record shop for CDs, reached with `ssh shop.pagan.tr`
 - Media: video and social links
-- Links: label, community pages, and booking contact
+- Contact: booking email, label and Metal Archives
 
 ## Releases
 
