@@ -131,11 +131,17 @@
     position: static;
     display: flex;
     align-items: center;
-    gap: 2.25rem;
+    gap: 1.5rem;
     inline-size: auto;
     padding: 0;
     border: 0;
     background: transparent;
+  }
+}
+
+@media (min-width: 64rem) {
+  .site-menu {
+    gap: 2.25rem;
   }
 }
 

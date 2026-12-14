@@ -34,13 +34,13 @@ module MenuIcon = {
 let make = () =>
   <header className="absolute inset-x-0 top-0 z-30 text-bone">
     <div
-      className="mx-auto flex h-20 w-full max-w-[82rem] items-center justify-between gap-6 border-b border-bone/15 px-6 md:px-16">
+      className="mx-auto flex h-20 w-full max-w-[82rem] items-center justify-between gap-6 border-b border-bone/15 px-6 md:px-10 lg:px-16">
       <a
         href="#top"
         className="font-title text-[15px] font-bold uppercase tracking-[0.4em] hover:text-ember">
         {React.string("Pagan")}
       </a>
-      <nav ariaLabel="Primary" className="flex items-center gap-4 md:gap-9">
+      <nav ariaLabel="Primary" className="flex items-center gap-4 md:gap-6 lg:gap-9">
         <button
           type_="button"
           popoverTarget="site-menu"

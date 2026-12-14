@@ -104,11 +104,11 @@ module Row = {
   let make = (~release: release, ~featured) => {
     let year = Int.toString(release.year)
     <li
-      className={"grid grid-cols-[4rem_1fr] items-center gap-x-4 border-b border-border py-4 md:grid-cols-[5.5rem_5.25rem_1fr_10rem_16rem] md:gap-x-6 md:px-5 " ++ (
+      className={"grid grid-cols-[4rem_1fr] items-center gap-x-4 border-b border-border py-4 lg:grid-cols-[5.5rem_5.25rem_1fr_10rem_16rem] lg:gap-x-6 lg:px-5 " ++ (
         featured ? "bg-card" : ""
       )}>
       <span
-        className="hidden font-title text-xl font-bold text-accent md:block">
+        className="hidden font-title text-xl font-bold text-accent lg:block">
         {React.string(year)}
       </span>
       {switch release.cover {
@@ -119,32 +119,32 @@ module Row = {
           width="176"
           height="176"
           loading=#lazy
-          className="row-span-3 size-16 self-start border border-border object-cover md:row-span-1 md:size-21"
+          className="row-span-3 size-16 self-start border border-border object-cover lg:row-span-1 lg:size-21"
         />
       | None =>
         <span
           ariaHidden=true
-          className="row-span-3 flex size-16 items-center justify-center self-start border border-border bg-card md:row-span-1 md:size-21">
-          <span className="font-rune text-lg text-primary md:text-2xl"> {React.string(`𐰯𐰍𐰣`)} </span>
+          className="row-span-3 flex size-16 items-center justify-center self-start border border-border bg-card lg:row-span-1 lg:size-21">
+          <span className="font-rune text-lg text-primary lg:text-2xl"> {React.string(`𐰯𐰍𐰣`)} </span>
         </span>
       }}
       <p
-        className="font-title text-[11px] font-bold uppercase tracking-[0.25em] text-accent md:hidden">
+        className="font-title text-[11px] font-bold uppercase tracking-[0.25em] text-accent lg:hidden">
         {React.string(year ++ ` · ` ++ release.releaseType)}
       </p>
       <div className="min-w-0">
-        <h3 className="font-display text-[26px] font-semibold leading-tight text-foreground md:text-[38px]">
+        <h3 className="font-display text-[26px] font-semibold leading-tight text-foreground lg:text-[38px]">
           {React.string(release.title)}
         </h3>
-        <p className="hidden text-lg italic text-muted-foreground md:block">
+        <p className="hidden text-lg italic text-muted-foreground lg:block">
           {React.string(release.description)}
         </p>
       </div>
       <span
-        className="hidden font-title text-[13px] font-bold uppercase tracking-[0.3em] text-muted-foreground md:block">
+        className="hidden font-title text-[13px] font-bold uppercase tracking-[0.3em] text-muted-foreground lg:block">
         {React.string(release.releaseType)}
       </span>
-      <div className="col-start-2 flex gap-5 md:col-start-auto md:justify-end">
+      <div className="col-start-2 flex gap-5 lg:col-start-auto lg:justify-end">
         {switch release.spotify {
         | Some(href) => <ListenLink href service="Spotify" title=release.title />
         | None => React.null
