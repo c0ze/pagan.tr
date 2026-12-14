@@ -3,6 +3,7 @@ type marker = Release | Quiet | Latest
 
 let timeline = [
   ("1995", "Formed in Istanbul", Release),
+  ("1995", "In Hoc Signo Vinces demo", Release),
   ("1996", "Rehearsal Tape '96", Release),
   ("1998", "Heathen Upheaval demo", Release),
   ("2007", "Oz : In Transcendence", Release),
