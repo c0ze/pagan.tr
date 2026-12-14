@@ -21,94 +21,101 @@ module VideoEmbed = {
       allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture",
       allowFullScreen: true,
       loading: "lazy",
-      className: "w-full h-full",
+      className: "h-full w-full",
     })
 }
 
-module YouTubeIcon = {
-  @react.component
-  let make = (~className="") => {
-    <svg className fill="currentColor" viewBox="0 0 24 24">
-      <path
-        d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
-      />
-    </svg>
-  }
+type social = {
+  name: string,
+  handle: string,
+  href: string,
+  rel: string,
 }
 
-module FacebookIcon = {
-  @react.component
-  let make = (~className="") => {
-    <svg className fill="currentColor" viewBox="0 0 24 24">
-      <path
-        d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
-      />
-    </svg>
-  }
-}
+let socials = [
+  {
+    name: "YouTube",
+    handle: "@pagan-tr",
+    href: "https://www.youtube.com/@pagan-tr",
+    rel: "noopener noreferrer",
+  },
+  {
+    name: "Spotify",
+    handle: "Pagan",
+    href: "https://open.spotify.com/artist/0F3XCY66bjiKz0xPGzp8ZN",
+    rel: "noopener noreferrer",
+  },
+  {
+    name: "Bandcamp",
+    handle: "pagantr.bandcamp.com",
+    href: "https://pagantr.bandcamp.com",
+    rel: "noopener noreferrer",
+  },
+  {
+    name: "Instagram",
+    handle: "@pagantr",
+    href: "https://www.instagram.com/pagantr",
+    rel: "noopener noreferrer",
+  },
+  {
+    name: "Facebook",
+    handle: "pagan.tr",
+    href: "https://www.facebook.com/pagan.tr/",
+    rel: "noopener noreferrer",
+  },
+  {
+    name: "Mastodon",
+    handle: "@Pagan@metalhead.club",
+    href: "https://metalhead.club/@Pagan",
+    rel: "me noopener noreferrer",
+  },
+]
 
 @react.component
-let make = () => {
-  <section id="media" className="py-20 bg-background relative">
-    <div className="mx-auto w-full px-4">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-bold mb-4 text-center text-shadow-glow">
-          {React.string("MEDIA")}
-        </h2>
-        <p className="text-center text-muted-foreground mb-12">
-          {React.string("Visual and sonic darkness")}
-        </p>
-        <div className="mb-16">
-          <div
-            className="aspect-video w-full max-w-4xl mx-auto border-2 border-primary/30 border-glow">
+let make = () =>
+  <section id="media" className="py-20 md:py-28">
+    <div className="mx-auto w-full max-w-6xl px-6">
+      <Ui.SectionLabel numeral="V" text="Media" />
+      <Ui.SectionHeading text="Video and audio" />
+      <div className="mt-10 grid gap-12 md:grid-cols-[19fr_9fr] md:gap-20">
+        <div>
+          <div className="aspect-video w-full border border-border bg-card">
             <VideoEmbed />
           </div>
-        </div>
-        <div className="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
           <a
-            href="https://www.youtube.com/@pagan-tr/"
+            href="https://www.youtube.com/@pagan-tr"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-6 bg-card border-2 border-border hover:border-primary transition-all duration-300 group">
-            <div className="flex items-center gap-4">
-              <div
-                className="text-4xl group-hover:text-primary transition-colors">
-                <YouTubeIcon className="w-12 h-12" />
-              </div>
-              <div>
-                <h3
-                  className="text-xl font-bold group-hover:text-primary transition-colors">
-                  {React.string("YouTube")}
-                </h3>
-                <p className="text-sm text-muted-foreground">
-                  {React.string("Watch our videos")}
-                </p>
-              </div>
-            </div>
-          </a>
-          <a
-            href="https://www.facebook.com/pagan.tr/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-6 bg-card border-2 border-border hover:border-primary transition-all duration-300 group">
-            <div className="flex items-center gap-4">
-              <div
-                className="text-4xl group-hover:text-primary transition-colors">
-                <FacebookIcon className="w-12 h-12" />
-              </div>
-              <div>
-                <h3
-                  className="text-xl font-bold group-hover:text-primary transition-colors">
-                  {React.string("Facebook")}
-                </h3>
-                <p className="text-sm text-muted-foreground">
-                  {React.string("Follow us")}
-                </p>
-              </div>
-            </div>
+            className="mt-4 inline-block font-title text-[11px] font-bold uppercase tracking-[0.25em] text-muted-foreground hover:text-accent md:text-[13px]">
+            {React.string("youtube.com/@pagan-tr" ++ Ui.externalArrow)}
           </a>
         </div>
+        <ul className="border-t border-border">
+          {socials
+          ->Array.map(social =>
+            <li key=social.name className="border-b border-border">
+              <a
+                href=social.href
+                target="_blank"
+                rel=social.rel
+                className="group flex items-center justify-between gap-4 py-4">
+                <span>
+                  <span
+                    className="block font-title text-sm font-bold uppercase tracking-[0.25em] text-foreground group-hover:text-accent">
+                    {React.string(social.name)}
+                  </span>
+                  <span className="mt-1 block font-mono text-xs text-muted-foreground md:text-[13px]">
+                    {React.string(social.handle)}
+                  </span>
+                </span>
+                <span ariaHidden=true className="text-xl text-accent">
+                  {React.string(`↗`)}
+                </span>
+              </a>
+            </li>
+          )
+          ->React.array}
+        </ul>
       </div>
     </div>
   </section>
-}

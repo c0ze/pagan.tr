@@ -1,13 +1,16 @@
 @react.component
 let make = () => {
   <>
-    <main className="min-h-screen">
+    <Header />
+    <main>
       <Hero />
+      <Latest />
+      <Ui.Divider />
       <Biography />
       <Discography />
       <Shop />
       <Media />
-      <Links />
+      <Contact />
     </main>
     <Footer />
   </>

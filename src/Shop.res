@@ -1,61 +1,53 @@
-module TerminalIcon = {
+// An illustration of the shop's first screen. The command itself is real.
+module Terminal = {
   @react.component
-  let make = (~className="") => {
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className>
-      <polyline points="4 17 10 11 4 5" />
-      <line x1="12" x2="20" y1="19" y2="19" />
-    </svg>
-  }
+  let make = () =>
+    <figure
+      ariaLabel="Example SSH shop session"
+      className="border border-[hsl(27_11%_16%)] bg-void text-[hsl(38_15%_69%)] shadow-[0_30px_60px_rgba(0,0,0,0.5)]">
+      <div className="relative flex h-10 items-center gap-2 bg-[hsl(24_12%_11%)] px-4">
+        <span ariaHidden=true className="size-2.5 rounded-full bg-rust" />
+        <span ariaHidden=true className="size-2.5 rounded-full bg-[hsl(27_11%_20%)]" />
+        <span ariaHidden=true className="size-2.5 rounded-full bg-[hsl(27_11%_20%)]" />
+        <figcaption
+          className="absolute inset-x-0 text-center font-mono text-xs text-ash">
+          {React.string(`shop.pagan.tr — ssh`)}
+        </figcaption>
+      </div>
+      <pre className="overflow-x-auto px-6 py-6 font-mono text-sm leading-relaxed md:px-8 md:text-[17px]">
+        <code>
+          <span className="text-ember"> {React.string("$ ")} </span>
+          <span className="text-bone"> {React.string("ssh shop.pagan.tr")} </span>
+          {React.string("\n\n")}
+          <span className="text-bone">
+            {React.string(`╔══ PAGAN · SHOP ══╗`)}
+          </span>
+          {React.string("\n\n[1] CDs\n[2] Merchandise\n[3] Cart\n[q] Quit\n\n")}
+          <span className="text-ember"> {React.string(`› `)} </span>
+          <span ariaHidden=true className="text-bone"> {React.string(`█`)} </span>
+        </code>
+      </pre>
+    </figure>
 }
 
 @react.component
-let make = () => {
-  <section id="shop" className="py-20 bg-background relative border-t border-border/50">
-    <div className="mx-auto w-full px-4">
-      <div className="max-w-4xl mx-auto text-center">
-        <h2 className="text-4xl md:text-5xl font-bold mb-6 text-shadow-glow">
-          {React.string("MERCHANDISE")}
-        </h2>
-        <p className="text-muted-foreground mb-12 text-lg">
-          {React.string("Purchase our physical artifacts directly from the void.")}
+let make = () =>
+  <section id="shop" className="relative isolate overflow-hidden bg-card py-20 md:py-28">
+    <div
+      ariaHidden=true
+      className="absolute inset-y-0 right-0 -z-10 w-full bg-[radial-gradient(ellipse_at_75%_50%,hsl(8_71%_32%/0.2),transparent_60%)]"
+    />
+    <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 md:grid-cols-2 md:gap-20">
+      <div>
+        <Ui.SectionLabel numeral="IV" text="Shop" />
+        <Ui.SectionHeading text="Physical artifacts" />
+        <p className="mt-6 max-w-md text-lg leading-relaxed text-prose md:text-[21px]">
+          {React.string("Connect to our terminal shop to browse and order available CDs and merchandise.")}
         </p>
-        <div
-          className="bg-card border border-primary/20 max-w-2xl mx-auto overflow-hidden group hover:border-primary/50 transition-all duration-300 rounded-lg">
-          <div className="bg-muted/10 border-b border-border p-6 pb-4">
-            <h3
-              className="flex items-center justify-center gap-3 font-mono text-xl text-primary font-semibold">
-              <TerminalIcon className="w-6 h-6" />
-              <span> {React.string("SSH Shop")} </span>
-            </h3>
-          </div>
-          <div className="p-8">
-            <p className="text-muted-foreground mb-6">
-              {React.string(
-                "Connect to our terminal-based shop to browse and purchase available CDs and merchandise.",
-              )}
-            </p>
-            <div
-              className="bg-black rounded-lg p-6 border border-primary/20 relative group-hover:border-primary/30 transition-colors">
-              <code className="font-mono text-xl text-green-500 break-all sm:break-normal">
-                {React.string("ssh shop.pagan.tr")}
-              </code>
-            </div>
-            <p className="mt-4 text-xs text-muted-foreground">
-              {React.string("* Requires an SSH client. Keys not stored.")}
-            </p>
-          </div>
-        </div>
+        <p className="mt-8 font-mono text-xs text-muted-foreground md:text-[13px]">
+          {React.string("* Requires an SSH client. Keys not stored.")}
+        </p>
       </div>
+      <Terminal />
     </div>
   </section>
-}

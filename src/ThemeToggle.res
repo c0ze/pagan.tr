@@ -56,7 +56,8 @@ let make = () => {
   }
 
   let buttonClass =
-    "flex items-center justify-center w-10 h-10 rounded-full border transition-all duration-300 bg-secondary border-border text-foreground hover:bg-primary/20 hover:border-primary/50 hover:text-primary"
+    // Lives in the header over the always-dark hero, so fixed colors.
+    "flex items-center justify-center size-10 rounded-full border transition-colors duration-300 border-bone/30 text-bone hover:border-ember hover:text-ember"
 
   let iconClass =
     "w-5 h-5 transition-transform duration-300 rotate-180 dark:rotate-0"
