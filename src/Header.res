@@ -9,7 +9,6 @@ let closeMenu: ReactEvent.Mouse.t => unit = %raw(`
 let sections = [
   ("biography", "Biography"),
   ("discography", "Discography"),
-  ("shop", "Shop"),
   ("media", "Media"),
   ("contact", "Contact"),
 ]

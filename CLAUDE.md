@@ -24,7 +24,6 @@ src/
 ├── Latest.res            # Latest release (Acolytes)
 ├── Biography.res         # Band history, timeline and lineup
 ├── Discography.res       # Release list with covers, Spotify/Bandcamp links
-├── Shop.res              # SSH shop and its terminal illustration
 ├── Media.res             # YouTube embed and social links
 ├── Contact.res           # Booking email, label and Metal Archives
 ├── Footer.res            # Logo, runes, year, Omarchy theme link
@@ -72,7 +71,7 @@ Moda brand kit is "Pagan".
 - `font-display`: Grenze Gotisch, headings
 - `font-title`: Cinzel, small spaced capitals (labels, nav, buttons)
 - `font-serif`: EB Garamond, body (default)
-- `font-mono`: JetBrains Mono, SSH command and terminal
+- `font-mono`: JetBrains Mono, small captions in Media
 - `font-rune`: Noto Sans Old Turkic, the rune ornaments (decorative, `aria-hidden`)
 
 ## Commands

@@ -14,7 +14,7 @@ let make = () =>
   <section id="contact" className="border-t border-border bg-card py-20 md:py-24">
     <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 md:grid-cols-[1fr_auto]">
       <div>
-        <Ui.SectionLabel numeral="VI" text="Contact" />
+        <Ui.SectionLabel numeral="V" text="Contact" />
         <p className="mt-4 text-lg text-muted-foreground md:text-[21px]">
           {React.string("For bookings and inquiries")}
         </p>

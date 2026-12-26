@@ -83,11 +83,6 @@ let make = () =>
             className={Ui.buttonBase ++ " border border-transparent bg-rust text-bone hover:bg-[hsl(8_65%_40%)] sm:min-w-64"}>
             {React.string("Listen to Acolytes")}
           </a>
-          <a
-            href="#shop"
-            className="inline-flex min-h-13 items-center justify-center border border-bone bg-void/60 px-7 font-mono text-[15px] text-bone transition-colors duration-300 hover:border-ember hover:text-ember sm:min-w-64">
-            {React.string("$ ssh shop.pagan.tr")}
-          </a>
         </div>
       </div>
     </div>

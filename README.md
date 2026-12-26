@@ -42,8 +42,3 @@ each deploy; without them the step is skipped.
 
 Band facts (releases, links, lineup) appear in `index.html` (JSON-LD),
 `public/llms.txt` and the `.res` components. Update all three together.
-
-## The shop
-
-The Shop section points to `ssh shop.pagan.tr`, a separate project in
-[`c0ze/shop.pagan.tr`](https://github.com/c0ze/shop.pagan.tr).

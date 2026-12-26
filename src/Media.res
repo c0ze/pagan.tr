@@ -75,7 +75,7 @@ let socials = [
 let make = () =>
   <section id="media" className="py-20 md:py-28">
     <div className="mx-auto w-full max-w-6xl px-6">
-      <Ui.SectionLabel numeral="V" text="Media" />
+      <Ui.SectionLabel numeral="IV" text="Media" />
       <Ui.SectionHeading text="Video and audio" />
       <div className="mt-10 grid gap-12 md:grid-cols-[19fr_9fr] md:gap-20">
         <div>

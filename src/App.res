@@ -8,7 +8,6 @@ let make = () => {
       <Ui.Divider />
       <Biography />
       <Discography />
-      <Shop />
       <Media />
       <Contact />
     </main>

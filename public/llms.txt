@@ -8,7 +8,6 @@
 - Latest release: the Acolytes EP with Spotify and Bandcamp links
 - Biography: band history, timeline and current lineup
 - Discography: releases with Spotify and Bandcamp links
-- Shop: a terminal record shop for CDs, reached with `ssh shop.pagan.tr`
 - Media: video and social links
 - Contact: booking email, label and Metal Archives
 
